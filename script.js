@@ -1,0 +1,87 @@
+const nav = document.querySelector('.nav');
+const menuToggle = document.querySelector('.menu-toggle');
+
+if (menuToggle) {
+  menuToggle.addEventListener('click', () => {
+    nav?.classList.toggle('nav-open');
+    menuToggle.classList.toggle('open');
+    if (nav?.style.display === 'flex') {
+      nav.removeAttribute('style');
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.removeAttribute('style');
+      });
+    } else if (nav && window.innerWidth < 960) {
+      nav.style.display = 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.position = 'absolute';
+      nav.style.top = `${menuToggle.getBoundingClientRect().bottom + window.scrollY + 16}px`;
+      nav.style.right = `${Math.max(24, window.innerWidth * 0.04)}px`;
+      nav.style.background = 'rgba(4, 12, 28, 0.92)';
+      nav.style.padding = '1.4rem 2rem';
+      nav.style.borderRadius = '1rem';
+      nav.style.border = '1px solid rgba(51,255,218,0.2)';
+      nav.style.boxShadow = '0 18px 40px rgba(0,0,0,0.45)';
+      nav.querySelectorAll('a').forEach((link) => {
+        link.style.margin = '0.35rem 0';
+      });
+    }
+  });
+}
+
+nav?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth < 960 && menuToggle?.classList.contains('open')) {
+      menuToggle.click();
+    }
+  });
+});
+
+const hero = document.querySelector('.hero');
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        hero?.classList.add('hero-condensed');
+      } else {
+        hero?.classList.remove('hero-condensed');
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
+
+const heroSection = document.querySelector('.hero-section');
+if (heroSection) {
+  observer.observe(heroSection);
+}
+
+function initFluidBackground() {
+  if (typeof config === 'undefined') {
+    requestAnimationFrame(initFluidBackground);
+    return;
+  }
+
+  config.DYE_RESOLUTION = 1024;
+  config.SIM_RESOLUTION = 256;
+  config.BLOOM = true;
+  config.SHADING = true;
+  config.PRESSURE = 0.8;
+  config.CURL = 30;
+  config.SPLAT_RADIUS = 0.3;
+
+  if (typeof multipleSplats === 'function') {
+    multipleSplats(18);
+    setInterval(() => multipleSplats(2 + Math.floor(Math.random() * 3)), 4000);
+  }
+}
+
+window.addEventListener('load', () => {
+  initFluidBackground();
+});
+
+window.addEventListener('resize', () => {
+  if (nav && window.innerWidth >= 960) {
+    nav.removeAttribute('style');
+    nav.querySelectorAll('a').forEach((link) => link.removeAttribute('style'));
+  }
+});
