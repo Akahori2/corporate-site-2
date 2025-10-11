@@ -37,6 +37,13 @@ nav?.querySelectorAll('a').forEach((link) => {
 });
 
 const hero = document.querySelector('.hero');
+const canvasElement = document.getElementById('fluid-canvas');
+const supportsMatchMedia = typeof window.matchMedia === 'function';
+const prefersReducedMotion = supportsMatchMedia
+  ? window.matchMedia('(prefers-reduced-motion: reduce)')
+  : { matches: false };
+let splatIntervalId;
+
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -55,7 +62,34 @@ if (heroSection) {
   observer.observe(heroSection);
 }
 
+function applyStaticBackground() {
+  if (canvasElement) {
+    canvasElement.style.display = 'none';
+  }
+  document.body.classList.add('static-background');
+  if (typeof config !== 'undefined') {
+    config.PAUSED = true;
+  }
+  if (splatIntervalId) {
+    clearInterval(splatIntervalId);
+    splatIntervalId = undefined;
+  }
+}
+
+function enableFluidBackground() {
+  if (canvasElement) {
+    canvasElement.style.display = 'block';
+  }
+  document.body.classList.remove('static-background');
+}
+
 function initFluidBackground() {
+  if (prefersReducedMotion.matches) {
+    applyStaticBackground();
+    return;
+  }
+
+  enableFluidBackground();
   if (typeof config === 'undefined') {
     requestAnimationFrame(initFluidBackground);
     return;
@@ -71,13 +105,39 @@ function initFluidBackground() {
 
   if (typeof multipleSplats === 'function') {
     multipleSplats(18);
-    setInterval(() => multipleSplats(2 + Math.floor(Math.random() * 3)), 4000);
+    if (splatIntervalId) {
+      clearInterval(splatIntervalId);
+    }
+    splatIntervalId = setInterval(
+      () => multipleSplats(2 + Math.floor(Math.random() * 3)),
+      4000
+    );
   }
 }
 
 window.addEventListener('load', () => {
   initFluidBackground();
 });
+
+if (supportsMatchMedia) {
+  if (typeof prefersReducedMotion.addEventListener === 'function') {
+    prefersReducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        applyStaticBackground();
+      } else {
+        initFluidBackground();
+      }
+    });
+  } else if (typeof prefersReducedMotion.addListener === 'function') {
+    prefersReducedMotion.addListener((event) => {
+      if (event.matches) {
+        applyStaticBackground();
+      } else {
+        initFluidBackground();
+      }
+    });
+  }
+}
 
 window.addEventListener('resize', () => {
   if (nav && window.innerWidth >= 960) {
