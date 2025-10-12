@@ -42,7 +42,8 @@ const supportsMatchMedia = typeof window.matchMedia === 'function';
 const prefersReducedMotion = supportsMatchMedia
   ? window.matchMedia('(prefers-reduced-motion: reduce)')
   : { matches: false };
-let splatIntervalId;
+let slowDriftFrameId;
+let nextSplatAt = 0;
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -70,10 +71,7 @@ function applyStaticBackground() {
   if (typeof config !== 'undefined') {
     config.PAUSED = true;
   }
-  if (splatIntervalId) {
-    clearInterval(splatIntervalId);
-    splatIntervalId = undefined;
-  }
+  stopFluidDrift();
 }
 
 function enableFluidBackground() {
@@ -95,23 +93,51 @@ function initFluidBackground() {
     return;
   }
 
+  stopFluidDrift();
   config.DYE_RESOLUTION = 1024;
   config.SIM_RESOLUTION = 256;
   config.BLOOM = true;
   config.SHADING = true;
-  config.PRESSURE = 0.8;
-  config.CURL = 30;
-  config.SPLAT_RADIUS = 0.3;
+  config.PRESSURE = 0.68;
+  config.CURL = 14;
+  config.SPLAT_RADIUS = 0.24;
 
   if (typeof multipleSplats === 'function') {
-    multipleSplats(18);
-    if (splatIntervalId) {
-      clearInterval(splatIntervalId);
+    multipleSplats(16);
+    startFluidDrift();
+  }
+}
+
+function scheduleNextSplat(time) {
+  // Pick a new delay between gentle bursts for a calm drift.
+  const minDelay = 3200;
+  const maxDelay = 7800;
+  nextSplatAt = time + minDelay + Math.random() * (maxDelay - minDelay);
+}
+
+function startFluidDrift() {
+  if (slowDriftFrameId) {
+    cancelAnimationFrame(slowDriftFrameId);
+  }
+
+  const driftTick = (time) => {
+    if (time >= nextSplatAt && typeof multipleSplats === 'function') {
+      const splatCount = 1 + Math.floor(Math.random() * 2);
+      multipleSplats(splatCount);
+      scheduleNextSplat(time);
     }
-    splatIntervalId = setInterval(
-      () => multipleSplats(2 + Math.floor(Math.random() * 3)),
-      4000
-    );
+    slowDriftFrameId = requestAnimationFrame(driftTick);
+  };
+
+  const initialTime = performance.now();
+  scheduleNextSplat(initialTime);
+  slowDriftFrameId = requestAnimationFrame(driftTick);
+}
+
+function stopFluidDrift() {
+  if (slowDriftFrameId) {
+    cancelAnimationFrame(slowDriftFrameId);
+    slowDriftFrameId = undefined;
   }
 }
 
