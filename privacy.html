@@ -18,20 +18,8 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- 描画を止めないよう、フォントのCSSは後から適用する -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
-    /></noscript>
+    <link rel="preload" href="/fonts/zen-kaku-gothic-new-black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/zen-kaku-gothic-new-medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <!-- Google tag (gtag.js) -->
     <script
@@ -117,7 +105,6 @@
             >Googleアナリティクス オプトアウト アドオン</a
           >をご利用ください。
         </p>
-        <p>また、文字の表示にGoogle Fontsを使用しており、閲覧時にIPアドレスなどがGoogleに送信されます。</p>
 
         <h2>安全管理</h2>
         <p>個人情報の漏えい、滅失、毀損を防ぐため、必要かつ適切な安全管理措置を講じます。</p>

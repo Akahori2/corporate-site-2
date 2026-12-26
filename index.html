@@ -24,20 +24,8 @@
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- 描画を止めないよう、フォントのCSSは後から適用する -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
-    /></noscript>
+    <link rel="preload" href="fonts/zen-kaku-gothic-new-black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/zen-kaku-gothic-new-medium.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <!-- Google tag (gtag.js) -->
     <script
@@ -133,7 +121,12 @@
               >問い合わせする</a
             >
           </div>
-          <canvas class="hero-canvas" aria-hidden="true"></canvas>
+          <canvas
+            class="particles hero-canvas"
+            data-scenes="d sphere wave"
+            data-scatter
+            aria-hidden="true"
+          ></canvas>
           <!-- WebGLが使えない環境で表示する静止画 -->
           <svg
             class="hero-art"
@@ -377,6 +370,7 @@
 
       <footer class="footer" id="contact">
         <div class="footer-content">
+          <canvas class="particles footer-canvas" data-scenes="wave" aria-hidden="true"></canvas>
           <div class="footer-left">
             <h2>Contact</h2>
             <p>ご相談は下記よりお願いします。折り返しご連絡します。</p>
@@ -397,6 +391,6 @@
     </div>
 
     <script src="script.js"></script>
-    <script src="hero.js"></script>
+    <script src="particles.js"></script>
   </body>
 </html>
