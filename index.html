@@ -20,7 +20,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="株式会社ディールズ 中小企業とスタートアップのためのAI/ITパートナー" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#6fe8d6" />
+    <meta name="theme-color" content="#02131a" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -90,7 +90,7 @@
       <header class="site-header">
         <a class="logo" href="#top">
           <svg viewBox="0 0 26 28" aria-hidden="true">
-            <path d="M0 0h12a14 14 0 0 1 0 28H0z" fill="#04222b" />
+            <path d="M0 0h12a14 14 0 0 1 0 28H0z" fill="#6fe8d6" />
             <path d="M0 14h6a7 7 0 0 1 0 14H0z" fill="#ff5a3d" />
           </svg>
           Deals Co., Ltd.
@@ -133,14 +133,15 @@
               >問い合わせする</a
             >
           </div>
-          <!-- Deals の「D」が小さな核から育っていく図 -->
+          <canvas class="hero-canvas" aria-hidden="true"></canvas>
+          <!-- WebGLが使えない環境で表示する静止画 -->
           <svg
             class="hero-art"
             viewBox="0 0 800 860"
             preserveAspectRatio="xMinYMax slice"
             aria-hidden="true"
           >
-            <path fill="#04222b" d="M0 -40H410A450 450 0 0 1 410 860H0z" />
+            <path fill="#0a4a52" d="M0 -40H410A450 450 0 0 1 410 860H0z" />
             <path fill="#0b8f86" d="M0 210H290A325 325 0 0 1 290 860H0z" />
             <path fill="#c9f8ef" d="M0 420H195A220 220 0 0 1 195 860H0z" />
             <path fill="#ffffff" d="M0 590H120A135 135 0 0 1 120 860H0z" />
@@ -396,5 +397,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="hero.js"></script>
   </body>
 </html>
