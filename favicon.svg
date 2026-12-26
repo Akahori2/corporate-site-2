@@ -1,21 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#021026" />
-      <stop offset="35%" stop-color="#042747" />
-      <stop offset="100%" stop-color="#0cf7f5" />
-    </linearGradient>
-    <linearGradient id="stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#33ffda" />
-      <stop offset="100%" stop-color="#00b8ff" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)" />
-  <path
-    d="M20 16h12c9 0 16 7 16 16s-7 16-16 16H20V16zm12 26c5.523 0 10-4.477 10-10s-4.477-10-10-10H26v20h6z"
-    fill="none"
-    stroke="url(#stroke)"
-    stroke-width="4.5"
-    stroke-linejoin="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#6fe8d6" />
+  <path d="M14 12h17a20 20 0 0 1 0 40H14z" fill="#04222b" />
+  <path d="M14 32h8a10 10 0 0 1 0 20h-8z" fill="#ff5a3d" />
 </svg>
